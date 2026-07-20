@@ -1,0 +1,38 @@
+[
+  {
+    "variant": "V1_detection_only",
+    "description": "Detection-only, no tracking, no change-event memory",
+    "n_questions": 32,
+    "answer_accuracy": 0.125,
+    "citation_grounding_accuracy": 0.625,
+    "confidence_avg": 0.33749999999999997,
+    "latency_avg_ms": 0.0017499692148703616
+  },
+  {
+    "variant": "V2_with_tracking",
+    "description": "V1 + ByteTrack tracking \u2192 trajectories",
+    "n_questions": 32,
+    "answer_accuracy": 0.8125,
+    "citation_grounding_accuracy": 0.875,
+    "confidence_avg": 0.509375,
+    "latency_avg_ms": 0.013803437468595803
+  },
+  {
+    "variant": "V3_with_change_events",
+    "description": "V2 + change-event timeline (appears/disappears/moved)",
+    "n_questions": 32,
+    "answer_accuracy": 0.9375,
+    "citation_grounding_accuracy": 1.0,
+    "confidence_avg": 0.546875,
+    "latency_avg_ms": 0.00948825027080602
+  },
+  {
+    "variant": "V4_full",
+    "description": "Full system \u2014 same as V3 + reasoner uses memory",
+    "n_questions": 32,
+    "answer_accuracy": 0.9375,
+    "citation_grounding_accuracy": 1.0,
+    "confidence_avg": 0.546875,
+    "latency_avg_ms": 0.009408779988007154
+  }
+]

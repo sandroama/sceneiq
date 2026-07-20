@@ -1,0 +1,61 @@
+{
+  "n_questions": 32,
+  "n_bootstrap": 10000,
+  "bootstrap_seed": 20260602,
+  "comparison": "V1_detection_only vs V2_with_tracking",
+  "deltas": {
+    "answer_accuracy": {
+      "metric": "answer_accuracy",
+      "n": 32,
+      "acc_a": 0.125,
+      "acc_b": 0.8125,
+      "delta": 0.6875,
+      "delta_ci95": [
+        0.53125,
+        0.84375
+      ],
+      "mcnemar": {
+        "b_a_correct_b_wrong": 0,
+        "c_a_wrong_b_correct": 22,
+        "p_value_exact_two_sided": 4.76837158203125e-07
+      },
+      "n_bootstrap": 10000
+    },
+    "citation_grounding": {
+      "metric": "citation_grounding",
+      "n": 32,
+      "acc_a": 0.625,
+      "acc_b": 0.875,
+      "delta": 0.25,
+      "delta_ci95": [
+        0.09375,
+        0.40625
+      ],
+      "mcnemar": {
+        "b_a_correct_b_wrong": 0,
+        "c_a_wrong_b_correct": 8,
+        "p_value_exact_two_sided": 0.0078125
+      },
+      "n_bootstrap": 10000
+    }
+  },
+  "wilson_ci95_individual": {
+    "V1_answer": [
+      0.0497,
+      0.2807
+    ],
+    "V2_answer": [
+      0.6469,
+      0.9111
+    ],
+    "V1_citation": [
+      0.4525,
+      0.7707
+    ],
+    "V2_citation": [
+      0.7193,
+      0.9503
+    ]
+  },
+  "note": "Computed from the deterministic Phase-6 ablation; per-question outcomes reproduce phase6_ablation.json bit-for-bit. n=32 is small by design (synthetic smoke video) \u2014 intervals are correspondingly wide."
+}

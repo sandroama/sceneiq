@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# Env / secrets
+.env
+
+# Private interview prep — never publish
+INTERVIEW_NOTES.md
+
+# Data / models / artifacts
+data/*
+!data/.gitkeep
+checkpoints/
+*.pt
+*.bin
+*.safetensors
+*.gguf
+*.mp4
+*.mov
+*.avi
+
+# Tracking
+wandb/
+mlruns/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,47 @@
+# Base config — Hydra-compatible. Override per-experiment.
+
+defaults:
+  - _self_
+
+project:
+  name: sceneiq
+  data_dir: ./data
+  cache_dir: ~/.cache/huggingface
+
+ingestion:
+  frame_stride: 10                # sample every Nth frame
+  max_frames: 1000                # cap per video for development
+  resize_height: 720              # downsize for speed; null = keep native
+
+perception:
+  detector: yolo                  # yolo | grounding_dino | both
+  yolo:
+    model: yolov8n.pt             # smallest for dev; swap to v8x for full
+    conf_threshold: 0.25
+    iou_threshold: 0.45
+  grounding_dino:
+    model: IDEA-Research/grounding-dino-tiny
+    text_threshold: 0.25
+    box_threshold: 0.35
+  segmentation:
+    enabled: false                # Phase 2
+    model: facebook/sam2-hiera-tiny
+  tracking:
+    enabled: false                # Phase 3
+    method: bytetrack             # bytetrack | deepsort
+    track_high_thresh: 0.5
+    track_low_thresh: 0.1
+  depth:
+    enabled: false                # Phase 4
+    model: depth-anything/Depth-Anything-V2-Small-hf
+
+reasoning:
+  enabled: false                  # Phase 5
+  vlm: Qwen/Qwen2-VL-2B-Instruct  # 2B for dev; bump to 7B for production
+  max_evidence_frames: 6
+  temperature: 0.1
+
+evaluation:
+  detection_iou: 0.5              # mAP threshold
+  tracking_metric: idf1
+  qa_eval_set: ./data/eval/grounded_qa_v1.jsonl

@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+title: "SceneIQ — Video Scene Understanding Agent"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - family-names: Amaglobeli
+    given-names: Sandro
+    affiliation: Northeastern University
+date-released: 2026-05-05
+license: MIT
+url: "https://github.com/sandroama/sceneiq"
+version: "0.6.0"
+abstract: >-
+  A video scene understanding agent combining open-vocabulary detection,
+  SAM 2 segmentation, multi-object tracking, monocular depth, and
+  VLM-based reasoning with citation-grounded answers. Built around six
+  research questions covering perception accuracy, tracking persistence,
+  grounded QA, depth-aware reasoning, ablation contribution, and end-to-end
+  failure-mode taxonomy.
+keywords:
+  - video understanding
+  - segment anything
+  - object tracking
+  - visual question answering
+  - vision-language models
+  - monocular depth
+  - citation grounding
+references:
+  - type: article
+    authors:
+      - family-names: Ravi
+        given-names: Nikhila
+    title: "SAM 2: Segment Anything in Images and Videos"
+    year: 2024
+    url: "https://arxiv.org/abs/2408.00714"
+  - type: article
+    authors:
+      - family-names: Ranftl
+        given-names: René
+    title: "Vision Transformers for Dense Prediction (DPT / Depth Anything line)"
+    year: 2021
+    url: "https://arxiv.org/abs/2103.13413"
+  - type: article
+    authors:
+      - family-names: Liu
+        given-names: Shilong
+    title: "Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection"
+    year: 2023
+    url: "https://arxiv.org/abs/2303.05499"

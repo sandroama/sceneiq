@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "corpus_name": "REPLACE-ME real-video grounded-QA corpus",
+  "created_at": "2026-07-18",
+  "clips": [
+    {
+      "clip_id": "clip01",
+      "path": "test_videos/clip01.mp4",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "license": "owned",
+      "source_url": null,
+      "owned_recording": true,
+      "consent_recorded": true,
+      "fps": 30.0,
+      "n_frames": 900
+    },
+    {
+      "clip_id": "davis-example",
+      "path": "test_videos/davis_example.mp4",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "license": "CC BY-NC 4.0 (DAVIS 2017)",
+      "source_url": "https://davischallenge.org/davis2017/code.html",
+      "owned_recording": false,
+      "consent_recorded": false,
+      "fps": 24.0,
+      "n_frames": 480
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "clip01-q001",
+      "clip_id": "clip01",
+      "question": "Where did the red backpack go?",
+      "category": "trajectory",
+      "gold_substrings": ["behind the chair"],
+      "forbidden_substrings": ["no backpack"],
+      "evidence_windows": [{ "start_frame": 120, "end_frame": 180 }],
+      "annotators": ["annotator-a", "annotator-b"],
+      "adjudicated": true
+    },
+    {
+      "question_id": "clip01-q002",
+      "clip_id": "clip01",
+      "question": "Was a purple elephant removed from the scene?",
+      "category": "designed-negative",
+      "gold_substrings": ["no"],
+      "forbidden_substrings": ["yes"],
+      "evidence_windows": [],
+      "annotators": ["annotator-a"],
+      "adjudicated": false
+    },
+    {
+      "question_id": "davis-example-q001",
+      "clip_id": "davis-example",
+      "question": "Did anyone leave a bag unattended?",
+      "category": "unattended",
+      "gold_substrings": ["bag", "unattended"],
+      "forbidden_substrings": [],
+      "evidence_windows": [{ "start_frame": 300, "end_frame": 460 }],
+      "annotators": ["annotator-a", "annotator-b"],
+      "adjudicated": true
+    }
+  ]
+}
