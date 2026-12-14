@@ -60,7 +60,7 @@ N_FRAMES = 60  # frames per scene; exits ≤29 satisfy stale_threshold=30
 WIDTH, HEIGHT = 640, 480
 BOX = 50  # bbox side (px)
 LANE_H = 60  # lane pitch > BOX → objects in different lanes never overlap
-CONF = 0.9  # > ByteTracker.high_thresh → every object can start a track
+CONF = 0.9  # > GreedyIoUTracker.high_thresh → every object can start a track
 MAX_SPEED = 7  # px/frame; slow enough for IoU association across frames
 
 COLORS = ("red", "blue", "green", "yellow", "black", "white")

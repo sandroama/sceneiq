@@ -33,8 +33,8 @@ from sceneiq.ingestion.video_loader import iter_frames
 from sceneiq.memory.change_detector import detect_changes
 from sceneiq.memory.object_track import build_trajectories
 from sceneiq.perception.detection_grounding import MockGroundingDetector
+from sceneiq.perception.greedy_iou import GreedyIoUTracker
 from sceneiq.perception.schemas import FrameDetections
-from sceneiq.perception.tracking_bytetrack import ByteTracker
 from sceneiq.reasoning.pipeline import ScenePipeline
 from sceneiq.reasoning.vlm_qa import DeterministicVLMReasoner, GroundedAnswer
 
@@ -290,7 +290,7 @@ def _build_pipeline_for_variant(
 ) -> ScenePipeline:
     """Run only the modules the variant turns on; build the ScenePipeline."""
     if variant.use_tracker:
-        tracker = ByteTracker()
+        tracker = GreedyIoUTracker()
         tracked = []
         for fd in raw:
             labeled = tracker.step(fd)

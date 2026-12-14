@@ -185,7 +185,7 @@ Full RQ definitions: [docs/research_questions.md](docs/research_questions.md). B
 | `perception/detection_yolo.py` | wired, not run | Real Ultralytics YOLO wrapper (lazy-loaded; needs internet on first run) |
 | `perception/detection_grounding.py` | ✅ working | `MockGroundingDetector`: deterministic mock (fixed seven-label vocabulary, boxes not grounded in pixels) used by smoke, ablation, and dashboard |
 | `perception/segmentation_sam2.py` | mock only; SAM 2 not run | `MockSegmenter` (offline) + `SAM2Segmenter` (GPU, never run) behind one interface |
-| `perception/tracking_bytetrack.py` | ✅ working | Greedy IoU tracker (file name is historical; this is not ByteTrack): per-class matching, highest confidence first; high-score detections start tracks, low-score ones only extend them; tracks dropped after `max_age` misses. No Kalman filter, appearance model, or Hungarian assignment |
+| `perception/greedy_iou.py` | ✅ working | Greedy IoU tracker: per-class matching, highest confidence first; high-score detections start tracks, low-score ones only extend them; tracks dropped after `max_age` misses. No Kalman filter, appearance model, or Hungarian assignment |
 | `perception/depth_estimator.py` | heuristic only; Depth Anything v2 not run | `HeuristicDepthEstimator` offline + `DepthAnythingV2Estimator` GPU (never run) |
 | `memory/object_track.py` | ✅ working | Per-track trajectories with first/last frame + n-observations |
 | `memory/change_detector.py` | ✅ working | Appears / disappears / moved event timeline |
