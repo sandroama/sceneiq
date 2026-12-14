@@ -18,11 +18,8 @@ abstract: >-
   performance.
 keywords:
   - video understanding
-  - segment anything
   - object tracking
-  - visual question answering
-  - vision-language models
-  - monocular depth
+  - grounded question answering
   - citation grounding
 references:
   - type: article

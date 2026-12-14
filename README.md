@@ -54,7 +54,7 @@ git clone https://github.com/sandroama/sceneiq.git && cd sceneiq
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,ui]"
 
-# Verify everything (65 tests, ~3s on CPU)
+# Run the test suite (CPU)
 make test
 
 # End-to-end pipeline on a synthetic video (no GPU, no internet)
@@ -170,7 +170,7 @@ Full RQ definitions: [docs/research_questions.md](docs/research_questions.md). B
 
 ## The 4 research questions
 
-- **RQ-G1.** Per-stage ablation: how much do tracking, change events, and memory-aware reasoning add to grounded QA accuracy? → **measured on the synthetic clip:** tracking +69 pp (0.125 → 0.81, a protocol check, since V1 cannot answer trajectory questions), change events a further +13 pp, full system ties V3.
+- **RQ-G1.** Per-stage ablation: how much do tracking, change events, and memory-aware reasoning add to grounded QA accuracy? → **measured on the synthetic clip:** tracking (0.125 → 0.81, a protocol check, since V1 cannot answer trajectory questions), change events a further +13 pp, full system ties V3.
 - **RQ-G2.** Citation grounding: of the frames the system cites as evidence, what fraction fall within five frames of a labeled gold frame? → **measured on the synthetic clip: 0.62 → 1.00** as memory is added. No bounding-box check.
 - **RQ-G3.** Failure taxonomy: of the questions the system gets wrong, how many are perception vs. tracking vs. reasoning failures? → the full system misses 2 of 32, both designed negatives outside the mock detector's vocabulary, so both are perception-bound. The empty reasoning bucket partly reflects a deterministic reasoner.
 - **RQ-G4.** Latency vs. accuracy: at what frame-sampling rate does grounded QA accuracy plateau? → reasoning loop is <0.02 ms/question; the bottleneck is upstream perception. Stride sweep on real video is the remaining work.
@@ -220,7 +220,7 @@ sceneiq/
 ├── configs/base.yaml          # Hydra config
 ├── data/                      # gitignored (videos + cached frames)
 ├── notebooks/                 # exploration
-├── tests/                     # pytest (65 tests, 14 modules)
+├── tests/                     # pytest suite
 ├── scripts/                   # run_perception_smoke.py · run_ablation.py
 ├── docs/                      # architecture + RQs + EVALUATION_REPORT + per-phase results
 ├── dashboard/app.py           # Streamlit demo
