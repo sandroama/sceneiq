@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "SceneIQ — Video Scene Understanding Agent"
+title: "SceneIQ: Video Memory and Grounded QA"
 message: "If you use this software, please cite it as below."
 type: software
 authors:
@@ -11,12 +11,11 @@ license: MIT
 url: "https://github.com/sandroama/sceneiq"
 version: "0.6.0"
 abstract: >-
-  A video scene understanding agent combining open-vocabulary detection,
-  SAM 2 segmentation, multi-object tracking, monocular depth, and
-  VLM-based reasoning with citation-grounded answers. Built around six
-  research questions covering perception accuracy, tracking persistence,
-  grounded QA, depth-aware reasoning, ablation contribution, and end-to-end
-  failure-mode taxonomy.
+  Turns per-frame detections into tracks, trajectories and change events, and answers
+  questions about a video with cited frames. Measured on one synthetic 30-frame clip with a
+  mock detector and a rule-based reasoner: adding a greedy IoU tracker raised accuracy from
+  0.125 to 0.81 on 32 hand-written questions, a protocol check rather than real-video
+  performance.
 keywords:
   - video understanding
   - segment anything
