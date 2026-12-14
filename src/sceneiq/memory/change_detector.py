@@ -21,7 +21,7 @@ from sceneiq.memory.object_track import ObjectTrajectory
 
 @dataclass(frozen=True)
 class ChangeEvent:
-    kind: str            # "appears" | "disappears" | "moved"
+    kind: str  # "appears" | "disappears" | "moved"
     track_id: int
     label: str
     frame_index: int
@@ -55,7 +55,10 @@ def detect_changes(
 
         # disappearance
         last = traj.observations[-1]
-        if final_frame_index is not None and (final_frame_index - last.frame_index) >= stale_threshold:
+        if (
+            final_frame_index is not None
+            and (final_frame_index - last.frame_index) >= stale_threshold
+        ):
             events.append(
                 ChangeEvent(
                     kind="disappears",

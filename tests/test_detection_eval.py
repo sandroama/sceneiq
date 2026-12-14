@@ -37,7 +37,8 @@ def test_evaluate_detections_perfect_match():
     bbox = BoundingBox(0, 0, 10, 10)
     preds = [
         FrameDetections(
-            frame_index=0, timestamp_ms=0.0,
+            frame_index=0,
+            timestamp_ms=0.0,
             detections=[_make_pred(0, "person", bbox)],
         )
     ]
@@ -53,7 +54,8 @@ def test_evaluate_detections_label_mismatch_is_fp_fn():
     bbox = BoundingBox(0, 0, 10, 10)
     preds = [
         FrameDetections(
-            frame_index=0, timestamp_ms=0.0,
+            frame_index=0,
+            timestamp_ms=0.0,
             detections=[_make_pred(0, "car", bbox)],
         )
     ]

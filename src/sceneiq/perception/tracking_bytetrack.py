@@ -100,9 +100,7 @@ class ByteTracker:
 
         # Age out
         cur_frame = frame_detections.frame_index
-        self._tracks = [
-            t for t in self._tracks if cur_frame - t.last_frame <= self._max_age
-        ]
+        self._tracks = [t for t in self._tracks if cur_frame - t.last_frame <= self._max_age]
 
         # Build the labeled detection list
         labeled: list[Detection] = []
@@ -171,7 +169,9 @@ class ByteTracker:
         ]
 
 
-def track_video(frames: Iterable[FrameDetections], **tracker_kwargs) -> tuple[list[FrameDetections], ByteTracker]:
+def track_video(
+    frames: Iterable[FrameDetections], **tracker_kwargs
+) -> tuple[list[FrameDetections], ByteTracker]:
     """Convenience: run a tracker across a sequence of FrameDetections."""
     tracker = ByteTracker(**tracker_kwargs)
     out: list[FrameDetections] = []

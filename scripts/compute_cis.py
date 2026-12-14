@@ -85,8 +85,7 @@ def _assert_reproduces_committed(report) -> None:
     for c in committed:
         s = by_name[c["variant"]]
         assert abs(s.answer_accuracy - c["answer_accuracy"]) < 1e-9, (
-            f"{c['variant']} answer_accuracy drift: "
-            f"{s.answer_accuracy} != {c['answer_accuracy']}"
+            f"{c['variant']} answer_accuracy drift: {s.answer_accuracy} != {c['answer_accuracy']}"
         )
         assert abs(s.citation_grounding_accuracy - c["citation_grounding_accuracy"]) < 1e-9, (
             f"{c['variant']} citation drift: "

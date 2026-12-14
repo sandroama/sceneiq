@@ -56,12 +56,12 @@ from sceneiq.perception.schemas import BoundingBox, Detection, FrameDetections
 
 SEED = 20260715
 N_SCENES = 14
-N_FRAMES = 60           # frames per scene; exits ≤29 satisfy stale_threshold=30
+N_FRAMES = 60  # frames per scene; exits ≤29 satisfy stale_threshold=30
 WIDTH, HEIGHT = 640, 480
-BOX = 50                # bbox side (px)
-LANE_H = 60             # lane pitch > BOX → objects in different lanes never overlap
-CONF = 0.9              # > ByteTracker.high_thresh → every object can start a track
-MAX_SPEED = 7           # px/frame; slow enough for IoU association across frames
+BOX = 50  # bbox side (px)
+LANE_H = 60  # lane pitch > BOX → objects in different lanes never overlap
+CONF = 0.9  # > ByteTracker.high_thresh → every object can start a track
+MAX_SPEED = 7  # px/frame; slow enough for IoU association across frames
 
 COLORS = ("red", "blue", "green", "yellow", "black", "white")
 NOUNS = ("box", "crate", "cart", "barrel", "cone", "pallet", "bin", "drum")
@@ -69,12 +69,12 @@ NOUNS = ("box", "crate", "cart", "barrel", "cone", "pallet", "bin", "drum")
 
 @dataclass(frozen=True)
 class SceneObject:
-    label: str          # "red box" — color always embedded; or "person"
-    lane: int           # y = 20 + lane * LANE_H
+    label: str  # "red box" — color always embedded; or "person"
+    lane: int  # y = 20 + lane * LANE_H
     x0: int
-    vx: int             # px/frame; 0 = stationary
-    enter_frame: int    # first frame present
-    exit_frame: int     # last frame present (inclusive)
+    vx: int  # px/frame; 0 = stationary
+    enter_frame: int  # first frame present
+    exit_frame: int  # last frame present (inclusive)
 
 
 @dataclass(frozen=True)
@@ -123,10 +123,10 @@ def _make_scene(scene_id: int, rng: random.Random) -> SyntheticScene:
     lanes = rng.sample(range(7), 7)
     order = list(range(5))
     rng.shuffle(order)
-    n_exits = scene_id % 3                       # scenes with 0 / 1 / 2 removals
+    n_exits = scene_id % 3  # scenes with 0 / 1 / 2 removals
     exit_frames = rng.sample(range(18, 30), n_exits)
     exit_map = dict(zip(order[:n_exits], exit_frames, strict=True))
-    late = order[n_exits]                        # one late-entry object, never an exiter
+    late = order[n_exits]  # one late-entry object, never an exiter
     movers = set(rng.sample(range(5), 3))
 
     objects: list[SceneObject] = []
@@ -154,8 +154,12 @@ def _make_scene(scene_id: int, rng: random.Random) -> SyntheticScene:
     )
     objects.append(
         SceneObject(
-            "person", lanes[6], rng.randint(0, WIDTH - BOX - 1), 0,
-            rng.randint(8, 25), N_FRAMES - 1,
+            "person",
+            lanes[6],
+            rng.randint(0, WIDTH - BOX - 1),
+            0,
+            rng.randint(8, 25),
+            N_FRAMES - 1,
         )
     )
     return SyntheticScene(scene_id=scene_id, objects=objects)
@@ -173,11 +177,16 @@ def _mean_cx(o: SceneObject) -> float:
 def _questions_for(scene: SyntheticScene, rng: random.Random) -> list[SyntheticQA]:
     colored = [o for o in scene.objects if o.label != "person"]
     persons = [o for o in scene.objects if o.label == "person"]
-    pair_noun = colored[0].label.split()[1]      # first two share this noun
+    pair_noun = colored[0].label.split()[1]  # first two share this noun
     qs: list[SyntheticQA] = []
 
-    def add(category: str, question: str, gold: tuple[str, ...],
-            evidence: tuple[int, ...] = (), forbidden: tuple[str, ...] = ()) -> None:
+    def add(
+        category: str,
+        question: str,
+        gold: tuple[str, ...],
+        evidence: tuple[int, ...] = (),
+        forbidden: tuple[str, ...] = (),
+    ) -> None:
         qs.append(
             SyntheticQA(
                 scene.scene_id,
@@ -218,37 +227,57 @@ def _questions_for(scene: SyntheticScene, rng: random.Random) -> list[SyntheticQ
 
     # Counting — exact by construction; the deterministic reasoner has no
     # count route, so every variant is expected to fail (capability gap).
-    add("counting", "How many distinct objects appeared in the scene in total?",
-        (f"{len(scene.objects)} objects",))
-    add("counting", "How many people were in the scene in total?",
-        (f"{len(persons)} people",))
+    add(
+        "counting",
+        "How many distinct objects appeared in the scene in total?",
+        (f"{len(scene.objects)} objects",),
+    )
+    add("counting", "How many people were in the scene in total?", (f"{len(persons)} people",))
 
     # Spatial relation — truth from mean centroids of the scripted motion
     for a, b in (rng.sample(colored, 2), rng.sample(colored, 2)):
         rel = "left" if _mean_cx(a) < _mean_cx(b) else "right"
-        add("spatial", f"Is the {a.label} to the left of the {b.label} on average?",
-            (f"{a.label} is to the {rel} of the {b.label}",))
+        add(
+            "spatial",
+            f"Is the {a.label} to the left of the {b.label} on average?",
+            (f"{a.label} is to the {rel} of the {b.label}",),
+        )
 
     # Entry events — person entry frames, sorted (distinct by construction)
     entries = sorted(p.enter_frame for p in persons)
     joined = ", ".join(str(e) for e in entries)
-    add("entry_event", "Who entered the scene?",
-        (f"Person(s) appeared at frames: {joined}",), evidence=tuple(entries))
-    add("entry_event", "When did a person enter the area?",
-        (f"appeared at frames: {entries[0]}",), evidence=(entries[0],))
+    add(
+        "entry_event",
+        "Who entered the scene?",
+        (f"Person(s) appeared at frames: {joined}",),
+        evidence=tuple(entries),
+    )
+    add(
+        "entry_event",
+        "When did a person enter the area?",
+        (f"appeared at frames: {entries[0]}",),
+        evidence=(entries[0],),
+    )
 
     # Removal events — scripted early exits (≥30 frames before the end)
-    exiting = sorted((o for o in colored if o.exit_frame < N_FRAMES - 1),
-                     key=lambda o: o.exit_frame)
+    exiting = sorted(
+        (o for o in colored if o.exit_frame < N_FRAMES - 1), key=lambda o: o.exit_frame
+    )
     if exiting:
-        add("removal_event", "Was anything removed from the scene?",
+        add(
+            "removal_event",
+            "Was anything removed from the scene?",
             ("Yes",) + tuple(o.label for o in exiting),
-            evidence=tuple(o.exit_frame for o in exiting))
+            evidence=tuple(o.exit_frame for o in exiting),
+        )
         # "missing" (not "removed"/"gone") — those contain the route-1
         # keywords "moved"/"go" and would be answered as a trajectory query.
-        add("removal_event", f"Is the {exiting[0].label} missing from the scene?",
+        add(
+            "removal_event",
+            f"Is the {exiting[0].label} missing from the scene?",
             (exiting[0].label, f"at frame {exiting[0].exit_frame}"),
-            evidence=(exiting[0].exit_frame,))
+            evidence=(exiting[0].exit_frame,),
+        )
     else:
         add("removal_event", "Was anything removed from the scene?", ("No removals",))
         add("removal_event", "Did anything go missing?", ("No removals",))
@@ -304,7 +333,6 @@ def run_synthetic_ablation(
 def scene_scripts(dataset: list[tuple[SyntheticScene, list[SyntheticQA]]]) -> list[dict]:
     """JSON-serializable scene scripts, so every gold value is auditable."""
     return [
-        {"scene_id": s.scene_id, "n_frames": s.n_frames,
-         "objects": [asdict(o) for o in s.objects]}
+        {"scene_id": s.scene_id, "n_frames": s.n_frames, "objects": [asdict(o) for o in s.objects]}
         for s, _ in dataset
     ]

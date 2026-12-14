@@ -15,9 +15,9 @@ from pathlib import Path
 class Frame:
     """A single sampled frame from a video."""
 
-    frame_index: int          # original index in the source video
-    timestamp_ms: float        # presentation timestamp
-    bgr: object               # numpy.ndarray (HxWx3, uint8). Type-erased to keep this file numpy-free at import time.
+    frame_index: int  # original index in the source video
+    timestamp_ms: float  # presentation timestamp
+    bgr: object  # numpy.ndarray (HxWx3, uint8). Type-erased to keep this file numpy-free at import time.
 
 
 def iter_frames(

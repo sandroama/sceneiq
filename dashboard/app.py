@@ -143,9 +143,7 @@ def load_markdown(name: str) -> str | None:
 with st.sidebar:
     st.markdown("### 🎥 sceneiq")
     st.caption(f"Project G · v{__version__}")
-    st.markdown(
-        "Grounded video QA — detection + SAM 2 + ByteTrack tracking + depth + VLM."
-    )
+    st.markdown("Grounded video QA — detection + SAM 2 + ByteTrack tracking + depth + VLM.")
     st.divider()
 
     st.markdown("#### Demo controls")
@@ -340,9 +338,7 @@ with tab_results:
                     min_value=0.0,
                     max_value=1.0,
                 ),
-                "Avg confidence": st.column_config.NumberColumn(
-                    "Avg confidence", format="%.3f"
-                ),
+                "Avg confidence": st.column_config.NumberColumn("Avg confidence", format="%.3f"),
                 "Latency (ms/question)": st.column_config.NumberColumn(
                     "Latency (ms/question)",
                     help="Reasoning-loop latency only; detection/segmentation dominate end-to-end.",
@@ -400,9 +396,7 @@ with tab_results:
                     column_config={
                         "V1": st.column_config.NumberColumn("V1", format="%.3f"),
                         "V2": st.column_config.NumberColumn("V2", format="%.3f"),
-                        "Lift (Δ)": st.column_config.NumberColumn(
-                            "Lift (Δ)", format="%+.3f"
-                        ),
+                        "Lift (Δ)": st.column_config.NumberColumn("Lift (Δ)", format="%+.3f"),
                         "Exact McNemar p": st.column_config.NumberColumn(
                             "Exact McNemar p",
                             help="Two-sided exact McNemar test on the paired per-question outcomes.",
@@ -537,9 +531,7 @@ with tab_run:
             st.info("No tracks. Try a longer video / smaller stride.")
 
         st.markdown("#### Change events (first 20)")
-        st.caption(
-            "Appears / disappears / moved events the scene memory surfaced over time."
-        )
+        st.caption("Appears / disappears / moved events the scene memory surfaced over time.")
         if pipeline.events:
             evt_df = pd.DataFrame(
                 [
@@ -569,9 +561,7 @@ with tab_run:
         )
         if st.button("Ask ▶"):
             grounded = pipeline.ask(question)
-            timestamps = (
-                ", ".join(f"frame {e.frame_index}" for e in grounded.evidence) or "—"
-            )
+            timestamps = ", ".join(f"frame {e.frame_index}" for e in grounded.evidence) or "—"
             st.markdown(
                 f"""
 <div class="qa-card">
@@ -660,17 +650,29 @@ with tab_arch:
     )
     df = pd.DataFrame(
         [
-            ("Frame sampler",      "✅ working", "OpenCV-backed stride / max-frames / resize"),
-            ("Detector",           "✅ working", "MockGroundingDetector for offline; YOLO wrapper for GPU"),
-            ("Segmenter",          "✅ wired",   "MockSegmenter offline; SAM2Segmenter behind same iface"),
-            ("Tracker",            "✅ working", "Two-pass ByteTrack-style IoU tracker with track aging"),
-            ("Scene memory",       "✅ working", "Trajectories + change-event timeline (appears/disappears/moved)"),
-            ("Depth estimator",    "✅ wired",   "HeuristicDepthEstimator offline; Depth Anything v2 for GPU"),
-            ("Reasoner",           "✅ working", "DeterministicVLMReasoner offline; Qwen2VLReasoner GPU stub"),
-            ("FastAPI",            "✅ working", "/v1/upload, /v1/ask, /v1/scene/{id}, /health"),
+            ("Frame sampler", "✅ working", "OpenCV-backed stride / max-frames / resize"),
+            ("Detector", "✅ working", "MockGroundingDetector for offline; YOLO wrapper for GPU"),
+            ("Segmenter", "✅ wired", "MockSegmenter offline; SAM2Segmenter behind same iface"),
+            ("Tracker", "✅ working", "Two-pass ByteTrack-style IoU tracker with track aging"),
+            (
+                "Scene memory",
+                "✅ working",
+                "Trajectories + change-event timeline (appears/disappears/moved)",
+            ),
+            (
+                "Depth estimator",
+                "✅ wired",
+                "HeuristicDepthEstimator offline; Depth Anything v2 for GPU",
+            ),
+            (
+                "Reasoner",
+                "✅ working",
+                "DeterministicVLMReasoner offline; Qwen2VLReasoner GPU stub",
+            ),
+            ("FastAPI", "✅ working", "/v1/upload, /v1/ask, /v1/scene/{id}, /health"),
             ("Streamlit dashboard", "✅ working", "Live video upload → trajectories → grounded QA"),
-            ("Detection eval",     "✅ working", "IoU-based per-class P/R/F1 + mIoU"),
-            ("Ablation runner",    "✅ working", "Phase-6 RQ-G1/G2/G3 tables (see Results tab)"),
+            ("Detection eval", "✅ working", "IoU-based per-class P/R/F1 + mIoU"),
+            ("Ablation runner", "✅ working", "Phase-6 RQ-G1/G2/G3 tables (see Results tab)"),
         ],
         columns=["Module", "Status", "Notes"],
     )
@@ -694,30 +696,76 @@ with tab_road:
         deliverable: str
 
     phases = [
-        _Phase("phase-0", "Phase 0 · Scaffolding", 1.0, "done", "done",
-               "repo skeleton + CI green + Phase-0 dashboard"),
-        _Phase("phase-1", "Phase 1 · Ingestion + Detection", 1.0, "done", "done",
-               "frame iterator + open-vocab detector wrapper + detection-eval harness"),
-        _Phase("phase-2", "Phase 2 · SAM 2 Segmentation", 0.8, "wired", "active",
-               "Mock + SAM 2 backends behind one Segmenter interface"),
-        _Phase("phase-3", "Phase 3 · Tracking + Scene Memory", 1.0, "done", "done",
-               "ByteTrack tracker + per-track trajectories + change-event timeline"),
-        _Phase("phase-4", "Phase 4 · Depth + API wiring", 1.0, "done", "done",
-               "Heuristic + Depth Anything v2 + /v1/upload /v1/ask endpoints"),
-        _Phase("phase-5", "Phase 5 · VLM + Citation Grounding", 0.7, "wired", "active",
-               "DeterministicVLMReasoner offline + evidence frames; Qwen2-VL stub for GPU"),
-        _Phase("phase-6", "Phase 6 · Ablations + Failure Taxonomy", 1.0, "done", "done",
-               "RQ-G1..G3 measured (see Results tab) + EVALUATION_REPORT + CIs/significance"),
-        _Phase("next", "Next · Real-model GPU re-run", 0.0, "pending GPU", "todo",
-               "GroundingDINO + SAM 2 + Qwen2-VL on real labeled video, ≥50-question QA set"),
+        _Phase(
+            "phase-0",
+            "Phase 0 · Scaffolding",
+            1.0,
+            "done",
+            "done",
+            "repo skeleton + CI green + Phase-0 dashboard",
+        ),
+        _Phase(
+            "phase-1",
+            "Phase 1 · Ingestion + Detection",
+            1.0,
+            "done",
+            "done",
+            "frame iterator + open-vocab detector wrapper + detection-eval harness",
+        ),
+        _Phase(
+            "phase-2",
+            "Phase 2 · SAM 2 Segmentation",
+            0.8,
+            "wired",
+            "active",
+            "Mock + SAM 2 backends behind one Segmenter interface",
+        ),
+        _Phase(
+            "phase-3",
+            "Phase 3 · Tracking + Scene Memory",
+            1.0,
+            "done",
+            "done",
+            "ByteTrack tracker + per-track trajectories + change-event timeline",
+        ),
+        _Phase(
+            "phase-4",
+            "Phase 4 · Depth + API wiring",
+            1.0,
+            "done",
+            "done",
+            "Heuristic + Depth Anything v2 + /v1/upload /v1/ask endpoints",
+        ),
+        _Phase(
+            "phase-5",
+            "Phase 5 · VLM + Citation Grounding",
+            0.7,
+            "wired",
+            "active",
+            "DeterministicVLMReasoner offline + evidence frames; Qwen2-VL stub for GPU",
+        ),
+        _Phase(
+            "phase-6",
+            "Phase 6 · Ablations + Failure Taxonomy",
+            1.0,
+            "done",
+            "done",
+            "RQ-G1..G3 measured (see Results tab) + EVALUATION_REPORT + CIs/significance",
+        ),
+        _Phase(
+            "next",
+            "Next · Real-model GPU re-run",
+            0.0,
+            "pending GPU",
+            "todo",
+            "GroundingDINO + SAM 2 + Qwen2-VL on real labeled video, ≥50-question QA set",
+        ),
     ]
 
     for p in phases:
         cols = st.columns([4, 2, 1])
         with cols[0]:
-            badge = (
-                f'<span class="phase-pill phase-{p.status}">{p.status.upper()}</span>'
-            )
+            badge = f'<span class="phase-pill phase-{p.status}">{p.status.upper()}</span>'
             st.markdown(f"{badge} **{p.label}**", unsafe_allow_html=True)
             st.progress(p.progress, text=f"{int(p.progress * 100)}% complete")
             st.caption(p.deliverable)

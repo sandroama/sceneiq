@@ -96,7 +96,12 @@ def build_pipeline(
     if final_frame_index is None and tracked:
         final_frame_index = tracked[-1].frame_index
     events = detect_changes(trajs, final_frame_index=final_frame_index)
-    return ScenePipeline(frames=tracked, trajectories=trajs, events=events, reasoner=reasoner or DeterministicVLMReasoner())
+    return ScenePipeline(
+        frames=tracked,
+        trajectories=trajs,
+        events=events,
+        reasoner=reasoner or DeterministicVLMReasoner(),
+    )
 
 
 def build_pipeline_from_video(

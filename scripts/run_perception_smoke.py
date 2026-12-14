@@ -79,7 +79,9 @@ def main() -> int:
     # ----- 3) segmentation (just exercise the iface) -----
     seg = MockSegmenter()
     masked = seg.segment(frames[0], raw[0].detections)
-    logger.info(f"[3] segmentation: {len(masked)} masks (mock); first mask shape={masked[0].mask.shape if masked else None}")
+    logger.info(
+        f"[3] segmentation: {len(masked)} masks (mock); first mask shape={masked[0].mask.shape if masked else None}"
+    )
 
     # ----- 4) depth -----
     depth = HeuristicDepthEstimator()

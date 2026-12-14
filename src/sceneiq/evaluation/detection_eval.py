@@ -25,7 +25,7 @@ class DetectionMetrics:
     n_frames: int
     n_predictions: int
     n_ground_truth: int
-    iou_mean: float        # over true-positive matches; 0 if none
+    iou_mean: float  # over true-positive matches; 0 if none
     precision: float
     recall: float
     f1: float
@@ -103,11 +103,7 @@ def evaluate_detections(
     fn = n_gt - tp
     precision = tp / (tp + fp) if (tp + fp) else 0.0
     recall = tp / (tp + fn) if (tp + fn) else 0.0
-    f1 = (
-        2 * precision * recall / (precision + recall)
-        if (precision + recall)
-        else 0.0
-    )
+    f1 = 2 * precision * recall / (precision + recall) if (precision + recall) else 0.0
     iou_mean = iou_sum / tp if tp else 0.0
 
     n_frames = len(preds_by_frame.keys() | gt_by_frame.keys())

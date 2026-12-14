@@ -7,16 +7,21 @@ from sceneiq.reasoning.pipeline import build_pipeline
 def _frames(n: int = 8):
     return [
         FrameDetections(
-            i, i * 33.0,
+            i,
+            i * 33.0,
             [
                 Detection(
-                    frame_index=i, timestamp_ms=i * 33.0,
-                    label="person", confidence=0.9,
+                    frame_index=i,
+                    timestamp_ms=i * 33.0,
+                    label="person",
+                    confidence=0.9,
                     bbox=BoundingBox(10 + i * 4, 10, 50 + i * 4, 80),
                 ),
                 Detection(
-                    frame_index=i, timestamp_ms=i * 33.0,
-                    label="backpack", confidence=0.8,
+                    frame_index=i,
+                    timestamp_ms=i * 33.0,
+                    label="backpack",
+                    confidence=0.8,
                     bbox=BoundingBox(200, 200, 250, 240),
                 ),
             ],

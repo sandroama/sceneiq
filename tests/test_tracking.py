@@ -21,7 +21,8 @@ def test_tracker_assigns_ids_consistently():
 
 def test_tracker_distinct_objects_get_distinct_ids():
     fd0 = FrameDetections(
-        0, 0.0,
+        0,
+        0.0,
         [
             _det(0, "person", BoundingBox(10, 10, 50, 80)),
             _det(0, "backpack", BoundingBox(200, 200, 250, 240)),
@@ -36,7 +37,8 @@ def test_tracker_low_conf_only_extends_existing():
     """High-conf detection on frame 0 starts a track; low-conf on frame 1 extends it."""
     fd0 = FrameDetections(0, 0.0, [_det(0, "person", BoundingBox(10, 10, 50, 80), conf=0.9)])
     fd1 = FrameDetections(
-        1, 33.0,
+        1,
+        33.0,
         [_det(1, "person", BoundingBox(11, 11, 51, 81), conf=0.2)],
     )
     out, tracker = track_video([fd0, fd1], high_thresh=0.5, low_thresh=0.1, iou_match=0.3)
