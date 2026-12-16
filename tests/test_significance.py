@@ -56,11 +56,11 @@ def test_wilson_interval_edge_all_successes_stays_below_one():
 
 def test_wilson_interval_rejects_out_of_range_inputs():
     with pytest.raises(ValueError):
-        wilson_interval(1, 0)      # n must be positive
+        wilson_interval(1, 0)  # n must be positive
     with pytest.raises(ValueError):
-        wilson_interval(-1, 8)     # negative successes
+        wilson_interval(-1, 8)  # negative successes
     with pytest.raises(ValueError):
-        wilson_interval(9, 8)      # successes > n
+        wilson_interval(9, 8)  # successes > n
 
 
 def test_wilson_interval_zero_successes_lower_bound_is_zero():

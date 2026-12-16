@@ -8,11 +8,14 @@ from sceneiq.perception.schemas import BoundingBox, Detection, FrameDetections
 def _make_frames():
     return [
         FrameDetections(
-            i, i * 33.0,
+            i,
+            i * 33.0,
             [
                 Detection(
-                    frame_index=i, timestamp_ms=i * 33.0,
-                    label="person", confidence=0.9,
+                    frame_index=i,
+                    timestamp_ms=i * 33.0,
+                    label="person",
+                    confidence=0.9,
                     bbox=BoundingBox(10 + i * 5, 10, 50 + i * 5, 80),
                     track_id=1,
                 )
@@ -45,9 +48,7 @@ def test_change_detector_flags_appears_and_moved():
 def test_change_detector_flags_disappears_when_stale():
     frames = _make_frames()
     trajs = build_trajectories(frames)
-    events = detect_changes(
-        trajs, final_frame_index=200, stale_threshold=10, move_threshold_px=200
-    )
+    events = detect_changes(trajs, final_frame_index=200, stale_threshold=10, move_threshold_px=200)
     assert any(e.kind == "disappears" for e in events)
 
 

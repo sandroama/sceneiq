@@ -30,7 +30,7 @@ from sceneiq.perception.schemas import Detection
 @dataclass
 class DepthForDetection:
     detection: Detection
-    mean_depth: float       # higher = farther; backend-specific units
+    mean_depth: float  # higher = farther; backend-specific units
 
 
 class DepthEstimator(ABC):
@@ -38,9 +38,7 @@ class DepthEstimator(ABC):
     def estimate(self, frame: Frame) -> np.ndarray:
         """Return a depth map of shape (H, W). Larger = farther."""
 
-    def per_detection(
-        self, frame: Frame, detections: list[Detection]
-    ) -> list[DepthForDetection]:
+    def per_detection(self, frame: Frame, detections: list[Detection]) -> list[DepthForDetection]:
         if not detections:
             return []
         depth = self.estimate(frame)
@@ -92,9 +90,7 @@ class DepthAnythingV2Estimator(DepthEstimator):
         try:
             from transformers import pipeline
         except ImportError as e:  # pragma: no cover
-            raise ImportError(
-                "transformers is required for DepthAnythingV2Estimator."
-            ) from e
+            raise ImportError("transformers is required for DepthAnythingV2Estimator.") from e
         self._pipeline = pipeline(
             task="depth-estimation",
             model=self._model_name,

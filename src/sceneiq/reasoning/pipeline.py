@@ -22,8 +22,8 @@ from typing import Any
 from sceneiq.ingestion.video_loader import iter_frames
 from sceneiq.memory.change_detector import ChangeEvent, detect_changes
 from sceneiq.memory.object_track import ObjectTrajectory, build_trajectories
+from sceneiq.perception.greedy_iou import GreedyIoUTracker
 from sceneiq.perception.schemas import FrameDetections
-from sceneiq.perception.tracking_bytetrack import ByteTracker
 from sceneiq.reasoning.vlm_qa import (
     DeterministicVLMReasoner,
     GroundedAnswer,
@@ -74,14 +74,14 @@ def build_pipeline(
     Args:
         raw_detections: per-frame detection rows (from any detector)
         reasoner: defaults to ``DeterministicVLMReasoner``
-        tracker_kwargs: forwarded to ``ByteTracker``
+        tracker_kwargs: forwarded to ``GreedyIoUTracker``
         final_frame_index: used by ``detect_changes`` to flag stale tracks
 
     Returns:
         A ready-to-query ``ScenePipeline``.
     """
     raw_list = list(raw_detections)
-    tracker = ByteTracker(**(tracker_kwargs or {}))
+    tracker = GreedyIoUTracker(**(tracker_kwargs or {}))
     tracked: list[FrameDetections] = []
     for fd in raw_list:
         labeled = tracker.step(fd)
@@ -96,7 +96,12 @@ def build_pipeline(
     if final_frame_index is None and tracked:
         final_frame_index = tracked[-1].frame_index
     events = detect_changes(trajs, final_frame_index=final_frame_index)
-    return ScenePipeline(frames=tracked, trajectories=trajs, events=events, reasoner=reasoner or DeterministicVLMReasoner())
+    return ScenePipeline(
+        frames=tracked,
+        trajectories=trajs,
+        events=events,
+        reasoner=reasoner or DeterministicVLMReasoner(),
+    )
 
 
 def build_pipeline_from_video(

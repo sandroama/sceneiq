@@ -33,8 +33,8 @@ from sceneiq.ingestion.video_loader import iter_frames
 from sceneiq.memory.change_detector import detect_changes
 from sceneiq.memory.object_track import build_trajectories
 from sceneiq.perception.detection_grounding import MockGroundingDetector
+from sceneiq.perception.greedy_iou import GreedyIoUTracker
 from sceneiq.perception.schemas import FrameDetections
-from sceneiq.perception.tracking_bytetrack import ByteTracker
 from sceneiq.reasoning.pipeline import ScenePipeline
 from sceneiq.reasoning.vlm_qa import DeterministicVLMReasoner, GroundedAnswer
 
@@ -43,8 +43,8 @@ from sceneiq.reasoning.vlm_qa import DeterministicVLMReasoner, GroundedAnswer
 class GroundedQAExample:
     question: str
     gold_substrings: tuple[str, ...]
-    gold_evidence_frames: tuple[int, ...]    # ±tolerance allowed
-    failure_bucket: str = ""                 # set by hand on misses
+    gold_evidence_frames: tuple[int, ...]  # ±tolerance allowed
+    failure_bucket: str = ""  # set by hand on misses
     # Substrings that must NOT appear (e.g. a hallucinated absent label).
     # Default () — the committed Phase-6 n=32 scoring is unchanged.
     forbidden_substrings: tuple[str, ...] = ()
@@ -290,19 +290,15 @@ def _build_pipeline_for_variant(
 ) -> ScenePipeline:
     """Run only the modules the variant turns on; build the ScenePipeline."""
     if variant.use_tracker:
-        tracker = ByteTracker()
+        tracker = GreedyIoUTracker()
         tracked = []
         for fd in raw:
             labeled = tracker.step(fd)
-            tracked.append(
-                FrameDetections(fd.frame_index, fd.timestamp_ms, labeled)
-            )
+            tracked.append(FrameDetections(fd.frame_index, fd.timestamp_ms, labeled))
         trajs = build_trajectories(tracked)
         last_frame = tracked[-1].frame_index if tracked else None
         events = (
-            detect_changes(trajs, final_frame_index=last_frame)
-            if variant.use_change_events
-            else []
+            detect_changes(trajs, final_frame_index=last_frame) if variant.use_change_events else []
         )
     else:
         # Detection-only: no track_ids → empty trajectories, empty events
@@ -334,7 +330,9 @@ class QuestionResult:
     citation_match: bool
 
 
-def _score(grounded: GroundedAnswer, gold: GroundedQAExample, *, frame_tol: int = 5) -> tuple[bool, bool]:
+def _score(
+    grounded: GroundedAnswer, gold: GroundedQAExample, *, frame_tol: int = 5
+) -> tuple[bool, bool]:
     """Return (substring_match, citation_match)."""
     text_l = grounded.answer.lower()
     substring_match = all(s.lower() in text_l for s in gold.gold_substrings) and not any(
@@ -346,8 +344,7 @@ def _score(grounded: GroundedAnswer, gold: GroundedQAExample, *, frame_tol: int 
     else:
         evidence_set = {e.frame_index for e in grounded.evidence}
         citation_match = any(
-            any(abs(f - g) <= frame_tol for f in evidence_set)
-            for g in gold.gold_evidence_frames
+            any(abs(f - g) <= frame_tol for f in evidence_set) for g in gold.gold_evidence_frames
         )
     return substring_match, citation_match
 
@@ -536,11 +533,17 @@ def _render_rqg3(report: AblationReport) -> str:
         "When the full system V4 produces a wrong answer, where in the stack does the failure originate?\n",
     ]
     if n_total_misses == 0:
-        lines.append("On this small QA gold set, V4 answered every question correctly — no failure to bucket.")
+        lines.append(
+            "On this small QA gold set, V4 answered every question correctly — no failure to bucket."
+        )
     else:
         lines.append("| Bucket | Count | Share of V4 misses |")
         lines.append("|---|---|---|")
-        for label, n in [("perception", n_perception), ("tracking", n_tracking), ("reasoning", n_reasoning)]:
+        for label, n in [
+            ("perception", n_perception),
+            ("tracking", n_tracking),
+            ("reasoning", n_reasoning),
+        ]:
             share = (n / n_total_misses) if n_total_misses else 0.0
             lines.append(f"| {label} | {n} | {share:.0%} |")
     return "\n".join(lines) + "\n"

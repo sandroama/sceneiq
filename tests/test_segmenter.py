@@ -19,11 +19,17 @@ def test_mock_segmenter_returns_one_mask_per_detection():
     seg = MockSegmenter()
     dets = [
         Detection(
-            frame_index=0, timestamp_ms=0.0, label="person", confidence=0.9,
+            frame_index=0,
+            timestamp_ms=0.0,
+            label="person",
+            confidence=0.9,
             bbox=BoundingBox(10, 10, 50, 80),
         ),
         Detection(
-            frame_index=0, timestamp_ms=0.0, label="bag", confidence=0.7,
+            frame_index=0,
+            timestamp_ms=0.0,
+            label="bag",
+            confidence=0.7,
             bbox=BoundingBox(60, 30, 100, 90),
         ),
     ]
@@ -37,7 +43,10 @@ def test_mock_segmenter_clamps_out_of_bounds_bbox():
     seg = MockSegmenter()
     dets = [
         Detection(
-            frame_index=0, timestamp_ms=0.0, label="x", confidence=0.9,
+            frame_index=0,
+            timestamp_ms=0.0,
+            label="x",
+            confidence=0.9,
             bbox=BoundingBox(-10, -10, 1000, 1000),
         )
     ]

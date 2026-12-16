@@ -34,7 +34,7 @@ class MockGroundingDetector:
     """
 
     def __init__(self, prompt: str = _DEFAULT_PROMPT, conf: float = 0.72):
-        # 0.72 sits comfortably above the default ByteTracker.high_thresh (0.5)
+        # 0.72 sits comfortably above the default GreedyIoUTracker.high_thresh (0.5)
         # so the smoke pipeline produces tracks. Real detectors will produce a
         # mix of high/low conf detections — that's where the two-pass match
         # in the tracker pays off.

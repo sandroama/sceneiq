@@ -58,7 +58,9 @@ def test_tracking_lifts_accuracy(synthetic_video: Path):
     """V2 (with tracking) should answer more questions than V1 on this video."""
     report = run_ablation(synthetic_video, stride=2, max_frames=8)
     by_name = {s.variant: s for s in report.summaries}
-    assert by_name["V2_with_tracking"].answer_accuracy >= by_name["V1_detection_only"].answer_accuracy
+    assert (
+        by_name["V2_with_tracking"].answer_accuracy >= by_name["V1_detection_only"].answer_accuracy
+    )
 
 
 def test_rqg3_taxonomy_does_not_collapse_duplicate_question_texts():
@@ -83,10 +85,14 @@ def test_rqg3_taxonomy_does_not_collapse_duplicate_question_texts():
 
     # Clip 1: V1 fails too → perception. Clip 2: V1 passes, V2 fails → tracking.
     rows = [
-        row("V1_detection_only", False), row("V1_detection_only", True),
-        row("V2_with_tracking", True), row("V2_with_tracking", False),
-        row("V3_with_change_events", True), row("V3_with_change_events", True),
-        row("V4_full", False), row("V4_full", False),
+        row("V1_detection_only", False),
+        row("V1_detection_only", True),
+        row("V2_with_tracking", True),
+        row("V2_with_tracking", False),
+        row("V3_with_change_events", True),
+        row("V3_with_change_events", True),
+        row("V4_full", False),
+        row("V4_full", False),
     ]
     md = _render_rqg3(AblationReport(summaries=[], rows=rows))
     assert "| perception | 1 | 50% |" in md

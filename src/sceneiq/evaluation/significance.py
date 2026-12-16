@@ -45,14 +45,14 @@ class PairedDeltaResult:
 
     metric: str
     n: int
-    acc_a: float            # baseline (e.g. V1) accuracy
-    acc_b: float            # treatment (e.g. V2) accuracy
-    delta: float            # acc_b - acc_a (the lift)
-    ci_low: float           # 2.5th percentile of the bootstrapped delta
-    ci_high: float          # 97.5th percentile of the bootstrapped delta
-    mcnemar_b: int          # discordant: A correct, B wrong
-    mcnemar_c: int          # discordant: A wrong,  B correct
-    mcnemar_p: float        # exact two-sided McNemar p-value
+    acc_a: float  # baseline (e.g. V1) accuracy
+    acc_b: float  # treatment (e.g. V2) accuracy
+    delta: float  # acc_b - acc_a (the lift)
+    ci_low: float  # 2.5th percentile of the bootstrapped delta
+    ci_high: float  # 97.5th percentile of the bootstrapped delta
+    mcnemar_b: int  # discordant: A correct, B wrong
+    mcnemar_c: int  # discordant: A wrong,  B correct
+    mcnemar_p: float  # exact two-sided McNemar p-value
     n_bootstrap: int
 
     def as_dict(self) -> dict:

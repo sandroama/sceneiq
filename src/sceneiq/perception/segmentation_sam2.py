@@ -106,6 +106,10 @@ class SAM2Segmenter(Segmenter):
         for det in detections:
             box = np.array([[det.bbox.x1, det.bbox.y1, det.bbox.x2, det.bbox.y2]])
             masks, scores, _ = self._predictor.predict(box=box, multimask_output=False)
-            mask = (masks[0].astype(np.uint8) * 255) if masks is not None and len(masks) else np.zeros(rgb.shape[:2], dtype=np.uint8)
+            mask = (
+                (masks[0].astype(np.uint8) * 255)
+                if masks is not None and len(masks)
+                else np.zeros(rgb.shape[:2], dtype=np.uint8)
+            )
             out.append(MaskedDetection(detection=det, mask=mask))
         return out

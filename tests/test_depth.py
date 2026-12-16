@@ -24,7 +24,10 @@ def test_per_detection_returns_scalar_per_box():
     est = HeuristicDepthEstimator()
     detections = [
         Detection(
-            frame_index=0, timestamp_ms=0.0, label="person", confidence=0.9,
+            frame_index=0,
+            timestamp_ms=0.0,
+            label="person",
+            confidence=0.9,
             bbox=BoundingBox(10, 10, 50, 50),
         )
     ]

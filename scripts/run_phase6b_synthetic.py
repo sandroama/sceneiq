@@ -80,12 +80,20 @@ def main() -> int:
     }
 
     # V1 vs V2 paired stats — identical machinery to the n=32 hardening pass
-    v1_ans, v2_ans = _matches(rows, "V1_detection_only", "answer_match"), _matches(rows, "V2_with_tracking", "answer_match")
-    v1_cite, v2_cite = _matches(rows, "V1_detection_only", "citation_match"), _matches(rows, "V2_with_tracking", "citation_match")
-    ans = paired_bootstrap_delta(v1_ans, v2_ans, metric="answer_accuracy",
-                                 n_bootstrap=N_BOOTSTRAP, seed=BOOTSTRAP_SEED)
-    cite = paired_bootstrap_delta(v1_cite, v2_cite, metric="citation_grounding",
-                                  n_bootstrap=N_BOOTSTRAP, seed=BOOTSTRAP_SEED)
+    v1_ans, v2_ans = (
+        _matches(rows, "V1_detection_only", "answer_match"),
+        _matches(rows, "V2_with_tracking", "answer_match"),
+    )
+    v1_cite, v2_cite = (
+        _matches(rows, "V1_detection_only", "citation_match"),
+        _matches(rows, "V2_with_tracking", "citation_match"),
+    )
+    ans = paired_bootstrap_delta(
+        v1_ans, v2_ans, metric="answer_accuracy", n_bootstrap=N_BOOTSTRAP, seed=BOOTSTRAP_SEED
+    )
+    cite = paired_bootstrap_delta(
+        v1_cite, v2_cite, metric="citation_grounding", n_bootstrap=N_BOOTSTRAP, seed=BOOTSTRAP_SEED
+    )
     wilson = {
         "V1_answer": wilson_interval(int(v1_ans.sum()), n),
         "V2_answer": wilson_interval(int(v2_ans.sum()), n),
@@ -109,7 +117,9 @@ def main() -> int:
         "variant_summaries": summaries,
         "per_category_answer_accuracy": per_category,
         "deltas": {"answer_accuracy": ans.as_dict(), "citation_grounding": cite.as_dict()},
-        "wilson_ci95_individual": {k: [round(lo, 4), round(hi, 4)] for k, (lo, hi) in wilson.items()},
+        "wilson_ci95_individual": {
+            k: [round(lo, 4), round(hi, 4)] for k, (lo, hi) in wilson.items()
+        },
         "scenes": scene_scripts(dataset),
         "rows": rows,
     }
@@ -122,7 +132,9 @@ def main() -> int:
 
     print(f"\n  n = {n} auto-generated questions ({N_SCENES} scenes, seed={SEED})")
     for name, s in summaries.items():
-        print(f"  {name:<24} answer={s['answer_accuracy']:.3f}  citation={s['citation_grounding_accuracy']:.3f}")
+        print(
+            f"  {name:<24} answer={s['answer_accuracy']:.3f}  citation={s['citation_grounding_accuracy']:.3f}"
+        )
     print(
         f"\n  V1→V2 answer   Δ = {ans.delta:+.3f}  95% CI [{ans.ci_low:+.3f}, {ans.ci_high:+.3f}]"
         f"  McNemar p = {ans.mcnemar_p:.2e} (b={ans.mcnemar_b}, c={ans.mcnemar_c})"
@@ -149,7 +161,9 @@ def _render_md(out: dict, ans, cite) -> str:
         "|---|---|---|",
     ]
     for name, v in s.items():
-        lines.append(f"| {name} | {v['answer_accuracy']:.3f} | {v['citation_grounding_accuracy']:.3f} |")
+        lines.append(
+            f"| {name} | {v['answer_accuracy']:.3f} | {v['citation_grounding_accuracy']:.3f} |"
+        )
 
     lines += [
         "\n## V1 → V2 (tracking) paired statistics\n",

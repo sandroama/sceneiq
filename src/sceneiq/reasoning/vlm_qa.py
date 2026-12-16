@@ -108,9 +108,7 @@ class DeterministicVLMReasoner(VLMReasoner):
 
         # 2) "Who entered?" -> appears events for person
         if "who entered" in q or "enter" in q:
-            person_appears = [
-                e for e in events if e.kind == "appears" and e.label == "person"
-            ]
+            person_appears = [e for e in events if e.kind == "appears" and e.label == "person"]
             if person_appears:
                 ans = "Person(s) appeared at frames: " + ", ".join(
                     str(e.frame_index) for e in person_appears
@@ -169,11 +167,14 @@ class DeterministicVLMReasoner(VLMReasoner):
                 f"{t.first_seen_frame} and {t.last_seen_frame}."
             )
             return GroundedAnswer(
-                question, ans,
+                question,
+                ans,
                 evidence=[EvidenceFrame(t.last_seen_frame, t.track_id, t.label)],
                 confidence=0.4,
             )
-        return GroundedAnswer(question, "No objects detected in the inspected window.", confidence=0.3)
+        return GroundedAnswer(
+            question, "No objects detected in the inspected window.", confidence=0.3
+        )
 
 
 class Qwen2VLReasoner(VLMReasoner):
